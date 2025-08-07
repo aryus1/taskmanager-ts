@@ -1,9 +1,11 @@
 import express from 'express';
 import taskRoutes from './routes/taskRoutes';
+import cors from 'cors';
 
 const app = express()
 const PORT = process.env.PORT || 3000;
 
+app.use(cors())
 app.use(express.json());
 
 app.get('/', (requisition, response) => {

@@ -1,5 +1,13 @@
 import request from "supertest"
 import app from "../index"
+import fs from 'fs';
+import path from 'path';
+
+const dataPath = path.join(__dirname, '..', 'data', 'tasks.json');
+
+beforeEach(() => {
+    fs.writeFileSync(dataPath, '[]');
+});
 
 describe('PUT /api/tasks/:id', () => {
     it('deve atualizar uma tarefa existente', async () => {
